@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+interface Props { slug: string; number: number; name: string; question: string; icon: string; i?: number }
+const { slug, number, name, question, icon, i = 0 } = Astro.props;
+const n = String(number).padStart(2, '0');
+const ink = number === 6;
+---
+<article class:list={['card card--lift area-card reveal', { 'card--ink': ink }]} data-area={number} style={`--i:${i}`}>
+  <div class="top">
+    <span class:list={['icon-tile', { 'tile-ink': ink }]}><Icon name={icon} size={24} /></span>
+    <span class="num-tile" aria-hidden="true">{n}</span>
+    <span class="num" aria-hidden="true">{n}</span>
+  </div>
+  <div class="body">
+    <h3><a class="stretched" href={`/programs/area/${slug}#library`}>{name}</a></h3>
+    <p class="q">{question}</p>
+    <span class="explore" aria-hidden="true">Explore <Icon name="arrow-right" size={16} class="arrow" /></span>
+  </div>
+  <Icon name="arrow-right" size={20} class="arrow side-arrow" />
+</article>
+<style>
+  .area-card { display: flex; flex-direction: column; gap: 22px; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .num { font: 700 17px/1 var(--font-display); color: var(--muted); }
+  .card--ink .num { color: #9BA8BE; }
+  .tile-ink { background: transparent; border: 2px solid var(--amber-bright); color: var(--amber-bright); }
+  h3 a { color: inherit; text-decoration: none; }
+  .q { margin-top: 14px; font-weight: 600; color: var(--ink); }
+  .card--ink .q, .card--ink h3 { color: #fff; }
+  .explore { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; font-weight: 700; color: var(--tone-text); }
+  .card--ink .explore { color: var(--amber-bright); }
+  .num-tile, .side-arrow { display: none; }
+  @media (max-width: 639.98px) {
+    .area-card { flex-direction: row; align-items: center; gap: 16px; padding: 18px 16px; }
+    .icon-tile, .num, .explore { display: none; }
+    .num-tile { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--tint); color: var(--tone-text); font: 700 17px/1 var(--font-display); }
+    .card--ink .num-tile { background: transparent; border: 2px solid var(--amber-bright); color: var(--amber-bright); }
+    .body { flex: 1; min-width: 0; }
+    h3 { font-size: 19px; }
+    .q { margin-top: 4px; font-weight: 400; font-size: 15px; color: var(--muted); line-height: 1.45; }
+    .card--ink .q { color: var(--lead-on-ink); }
+    .side-arrow { display: block; color: var(--ink); }
+    .card--ink .side-arrow { color: #fff; }
+  }
+</style>

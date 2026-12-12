@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import Heading from '../components/Heading.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import SeatRing from '../components/SeatRing.astro';
+import BankCard from '../components/BankCard.astro';
+import { donate, site } from '../config/site';
+
+const supports = [
+  { icon: 'captions', area: 1, text: 'Live captions and interpretation in Hausa, Yoruba, Igbo, Nigerian Pidgin and French.' },
+  { icon: 'wifi', area: 2, text: 'Local watch-party hubs and low-bandwidth access for people with limited connectivity.' },
+  { icon: 'map-pin', area: 3, text: 'Travel and connectivity support so people with lived experience can take part.' },
+  { icon: 'graduation-cap', area: 4, text: 'Fellowship and masterclass places for early-career leaders.' },
+  { icon: 'file-text', area: 5, text: 'Research and publication of every statement, report and scorecard.' },
+];
+const promises = [
+  { text: 'We will publish our accounts and annual report.', confirm: true },
+  { text: 'We will list our major supporters.', confirm: true },
+  { text: 'No donor can buy influence over what we say or who we invite.', confirm: true },
+  { text: 'We will thank you and tell you what your gift did.', confirm: false },
+];
+---
+<Base title="Donate" description="Trust Mandate Africa is an independent non-profit. Your gift pays for rooms, recordings and the work of making sure the right people are heard." ogImage="/og/donate.png">
+  <section class="donate-hero on-ink" aria-labelledby="page-title">
+    <SeatRing class="donate-ring" size={520} heart onInk animate seatR={4.6} ringR={42} />
+    <div class="container hero-inner">
+      <span class="eyebrow" style="--eyebrow: var(--amber-bright)">Donate</span>
+      <Heading as="h1" id="page-title" hero lines={['Fund the conversations', 'that change how AI', 'treats people']} />
+      <p class="hero-lead">Trust Mandate Africa is an independent non-profit. Your gift pays for rooms, recordings and the work of making sure the right people are heard, so that disagreement is recorded and results are published for everyone.</p>
+    </div>
+  </section>
+
+  {!donate.live && (
+    <div class="container notice-wrap">
+      <p class="notice" role="note">
+        <Icon name="triangle-alert" size={22} />
+        <span><strong>Not live yet.</strong> Publish this page only after the organisation is registered and has a bank account in its own name. The bank details below are placeholders, so every Copy button is switched off until you fill them in.</span>
+      </p>
+    </div>
+  )}
+
+  <section class="section section--bg gifts" aria-labelledby="gifts-title">
+    <div class="container gifts-grid">
+      <div>
+        <Heading id="gifts-title" lines={['What gifts support']} />
+        <ul class="support">
+          {supports.map((s, i) => (
+            <li class="card support-item reveal" data-area={s.area} style={`--i:${i}`}>
+              <span class="icon-tile icon-tile--sm"><Icon name={s.icon} size={20} /></span>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <aside class="card card--ink other on-ink reveal" aria-labelledby="other-title">
+        <h2 id="other-title">Other ways to give</h2>
+        <ul>
+          <li><Icon name="landmark" /><p><strong>Bank transfer.</strong> Use the account details below, in naira or in foreign currency.</p></li>
+          <li><Icon name="rotate-cw" /><p><strong>Monthly gift.</strong> Set up a standing order with your bank using the same details.</p></li>
+          <li><Icon name="star" /><p><strong>Sponsor a program or fellowship.</strong> <a href="/partner">Talk to us</a>.</p></li>
+          <li><Icon name="gift" /><p><strong>Give in kind.</strong> A video platform, captioning, translation or venue.</p></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="bank-transfer" class="section section--surface" aria-labelledby="bank-title">
+    <div class="container">
+      <span class="eyebrow">Bank transfer</span>
+      <Heading id="bank-title" lines={['Give by bank transfer']} />
+      <p class="lead bank-lead reveal">Pay into the account that suits you. Please use the reference shown so we can match your gift, then send us a short note so we can thank you.</p>
+      <div class="grid grid-3 banks">
+        {donate.accounts.map((a, i) => <BankCard account={a} i={i} />)}
+      </div>
+      <div class="fraud on-ink reveal" role="note">
+        <span class="fraud-icon"><Icon name="shield-alert" size={24} /></span>
+        <p><strong>Check before you send.</strong> These accounts are in the name of the organisation only. We will never ask you by email, message or phone to send money to a different account, and we will never change these details without announcing it on this page. If anything looks different, <a href="/contact">contact us</a> first. <Ph>[Confirm with trustees]</Ph></p>
+      </div>
+      <p class="muted large-gifts">
+        For gifts over {donate.largeGiftThreshold ?? <Ph>[amount]</Ph>}, or if you need a receipt or a pledge letter, write to {site.donationsEmail ? <a href={`mailto:${site.donationsEmail}`}>{site.donationsEmail}</a> : <Ph>[donations@domain]</Ph>}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--bg" aria-labelledby="promises-title">
+    <div class="container">
+      <Heading id="promises-title" lines={['Our promises']} />
+      <ul class="grid grid-4 promises">
+        {promises.map((p, i) => (
+          <li class="card reveal" style={`--i:${i}`}>
+            <Icon name="check" size={24} class="tick" />
+            <p>{p.text}{p.confirm && <> <Ph>[Confirm]</Ph></>}</p>
+          </li>
+        ))}
+      </ul>
+      {!donate.live && <p class="muted counsel">Do not describe donations as tax-deductible unless counsel confirms it applies. Add the registered name and number on this page.</p>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .donate-hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding: clamp(48px, 7vw, 96px) 0 clamp(88px, 9vw, 120px); }
+  .donate-ring { position: absolute; right: -60px; top: -40px; opacity: 1; }
+  .donate-ring :global(> circle:first-child) { stroke: #2A3B58; }
+  @media (max-width: 1100px) { .donate-ring { right: -220px; opacity: .45; } }
+  @media (max-width: 700px) { .donate-ring { width: 340px; height: 340px; right: -170px; top: -60px; opacity: .3; } }
+  .hero-inner { position: relative; z-index: 1; }
+  .donate-hero h1 { max-width: 13em; }
+  .hero-lead { margin-top: 26px; font-size: var(--fs-lead); color: var(--lead-on-ink); max-width: 36em; }
+
+  .notice-wrap { position: relative; z-index: 2; margin-top: -40px; }
+  .notice {
+    display: flex; gap: 14px; align-items: start; padding: 18px 22px; border-radius: 16px;
+    background: #FBF2DF; color: #3D2B00; border: 1px solid #E9C877; font-size: 17px;
+  }
+  .notice :global(svg) { flex: none; color: #8A5A00; margin-top: 2px; }
+
+  .gifts { padding-top: clamp(48px, 6vw, 80px); }
+  .gifts-grid { display: grid; gap: 40px; align-items: start; }
+  @media (min-width: 960px) { .gifts-grid { grid-template-columns: 1.5fr 1fr; gap: 44px; } }
+  .support { list-style: none; display: grid; gap: 16px; margin-top: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .support-item { display: flex; gap: 16px; align-items: start; padding: 22px; }
+  .support-item p { color: var(--ink); }
+  .other { padding: clamp(26px, 3vw, 34px); }
+  .other h2 { font-size: 26px; }
+  .other ul { list-style: none; display: grid; gap: 18px; margin-top: 22px; }
+  .other li { display: flex; gap: 14px; align-items: start; color: var(--lead-on-ink); }
+  .other li :global(svg) { flex: none; color: var(--mint); margin-top: 3px; }
+  .other strong { color: #fff; }
+  .other a { color: var(--mint); }
+
+  .bank-lead { margin-top: 16px; max-width: 36em; font-size: 17px; }
+  .banks { margin-top: 36px; align-items: start; }
+  .fraud { display: flex; gap: 20px; align-items: start; margin-top: 28px; padding: 26px; border-radius: var(--radius); background: var(--navy); color: var(--lead-on-ink); }
+  .fraud strong { color: #fff; }
+  .fraud a { color: var(--mint); }
+  .fraud-icon { flex: none; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; background: var(--amber-bright); color: var(--navy); }
+  .large-gifts { margin-top: 18px; font-size: 16px; }
+
+  .promises { list-style: none; margin-top: 32px; }
+  .promises .card { padding: 24px; }
+  .promises p { margin-top: 18px; }
+  .promises :global(.tick) { color: var(--accent); }
+  .counsel { margin-top: 24px; font-size: 16px; }
+  @media (max-width: 560px) { .fraud { flex-direction: column; } }
+</style>

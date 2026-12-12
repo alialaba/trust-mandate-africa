@@ -1,0 +1,29 @@
+---
+import Rings from './Rings.astro';
+interface Props { title?: string[]; lead?: string }
+const { title = ['Help us convene the', 'conversations AI needs'], lead = 'Take part, speak, partner or give.' } = Astro.props;
+import Heading from './Heading.astro';
+---
+<section class="cta-band" aria-labelledby="cta-title">
+  <Rings class="cta-rings" size={380} tone="var(--amber-bright)" opacity={0.4} />
+  <div class="container cta-inner">
+    <div>
+      <Heading id="cta-title" lines={title} />
+      <p class="reveal">{lead}</p>
+    </div>
+    <div class="btn-row reveal" style="--i:1">
+      <slot>
+        <a href="/get-involved" class="btn btn--white">Get involved</a>
+        <a href="/donate" class="btn btn--amber">Donate</a>
+      </slot>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-band { position: relative; overflow: hidden; background: #0A6B59; color: #fff; padding-block: clamp(48px, 6vw, 72px); }
+  .cta-rings { left: -110px; top: 30px; }
+  .cta-inner { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+  .cta-inner :global(h2) { max-width: 18ch; }
+  p { margin-top: 14px; font-size: var(--fs-lead); color: #E7F1EE; }
+  @media (max-width: 560px) { .btn-row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; } }
+</style>

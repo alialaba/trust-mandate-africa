@@ -1,0 +1,149 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav } from '../config/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label="Trust Mandate Africa, home"><Logo /></a>
+
+    <nav class="nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="nav-list">
+        {nav.map((item) => (
+          <li><a href={item.href} class="nav-link" aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <div class="nav-extra">
+        <button type="button" class="theme-btn theme-btn--wide" data-theme-toggle aria-pressed="false">
+          <Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" />
+          <span data-theme-label>Dark theme</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/donate" class="btn btn--sm donate-pill" aria-current={isActive('/donate') ? 'page' : undefined}><Icon name="heart" size={18} class="donate-heart" />Donate</a>
+      <button type="button" class="icon-btn theme-desktop" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
+        <Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" />
+      </button>
+      <button type="button" class="icon-btn menu-btn" data-menu-btn aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <Icon name="menu" class="i-open" /><Icon name="x" class="i-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50; height: var(--header-h);
+    background: var(--header-bg); border-bottom: 1px solid var(--line);
+  }
+  .header-inner { height: 100%; display: flex; align-items: center; gap: 20px; }
+  .brand { text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; margin-right: auto; }
+  .nav-list { list-style: none; display: flex; gap: 4px; }
+  .nav-link {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
+    color: var(--ink); font-weight: 600; font-size: 16px; text-decoration: none; transition: background-color 200ms;
+  }
+  .nav-link:hover { background: var(--bg); }
+  .nav-link[aria-current="page"] { background: var(--soft); color: var(--accent); }
+  .header-actions { display: flex; align-items: center; gap: 12px; }
+  .donate-pill { gap: 8px; }
+  .donate-pill[aria-current="page"] { box-shadow: 0 0 0 3px var(--soft); }
+  .icon-btn {
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink); padding: 0;
+  }
+  .icon-btn:hover { background: var(--bg); }
+  .icon-btn :global(svg) { grid-area: 1 / 1; }
+  .i-sun, .i-close { display: none; }
+  :global([data-theme-current="dark"]) .i-moon { display: none; }
+  :global([data-theme-current="dark"]) .i-sun { display: block; }
+  .menu-btn[aria-expanded="true"] .i-open { display: none; }
+  .menu-btn[aria-expanded="true"] .i-close { display: block; }
+  .menu-btn, .nav-extra { display: none; }
+  .theme-btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; width: 100%;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; cursor: pointer;
+  }
+  .theme-btn :global(.i-sun) { display: none; }
+  :global([data-theme-current="dark"]) .theme-btn :global(.i-sun) { display: block; }
+
+  @media (max-width: 1080px) { .nav-link { padding: 0 10px; font-size: 15px; } }
+
+  @media (max-width: 959.98px) {
+    .site-header { --header-h: 64px; height: 64px; }
+    .theme-desktop { display: none; }
+    .donate-heart { display: none; }
+    .menu-btn { display: grid; }
+    .nav {
+      position: absolute; top: 100%; left: 0; right: 0; background: var(--header-bg);
+      border-bottom: 1px solid var(--line); box-shadow: var(--shadow-card);
+      padding: 12px var(--gutter) 24px; max-height: calc(100dvh - 64px); overflow-y: auto;
+    }
+    .nav-list { flex-direction: column; gap: 2px; }
+    .nav-link { width: 100%; min-height: 52px; font-size: 18px; padding: 0 16px; }
+    .nav-extra { display: block; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+    /* Without JS the nav simply stays open below the header; with JS it becomes a toggled menu. */
+    :global(.js) .nav:not(.is-open) { display: none; }
+    :global(html:not(.js)) .site-header { position: static; height: auto; }
+    :global(html:not(.js)) .header-inner { flex-wrap: wrap; padding-block: 10px; }
+    :global(html:not(.js)) .nav { position: static; box-shadow: none; padding: 0; order: 3; width: 100%; border: 0; }
+    :global(html:not(.js)) .menu-btn, :global(html:not(.js)) .nav-extra { display: none; }
+  }
+  @media (max-width: 440px) { .header-inner { gap: 10px; } .donate-pill { padding: 0 14px; font-size: 15px; } .header-actions { gap: 8px; } .icon-btn { width: 44px; height: 44px; } }
+</style>
+
+<script>
+  // Theme toggle (persists choice; otherwise follows OS)
+  const root = document.documentElement;
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const current = () => root.dataset.theme || (mq.matches ? 'dark' : 'light');
+  const sync = () => {
+    const t = current();
+    root.dataset.themeCurrent = t;
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(t === 'dark'));
+    });
+  };
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('tma-theme', next); } catch {}
+      sync();
+    }),
+  );
+  mq.addEventListener('change', sync);
+  sync();
+
+  // Mobile menu: aria-expanded, focus trap, Esc to close, focus returns to the button
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const panel = document.querySelector<HTMLElement>('[data-nav]');
+  if (btn && panel) {
+    const header = btn.closest('header')!;
+    // Trap focus within the header (logo, menu links, Donate, close button) while open
+    const focusables = () => [...header.querySelectorAll<HTMLElement>('a, button')];
+    const setOpen = (open: boolean, returnFocus = false) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+      panel.classList.toggle('is-open', open);
+      if (open) panel.querySelector<HTMLElement>('a')?.focus();
+      else if (returnFocus) btn.focus();
+    };
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (btn.getAttribute('aria-expanded') !== 'true') return;
+      if (e.key === 'Escape') { e.preventDefault(); setOpen(false, true); return; }
+      if (e.key === 'Tab') {
+        const els = focusables().filter((el) => el.offsetParent !== null);
+        const first = els[0], last = els[els.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    matchMedia('(min-width: 960px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  }
+</script>

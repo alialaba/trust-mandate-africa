@@ -1,0 +1,56 @@
+---
+/** Contact / partner enquiry form. Validation in src/scripts/forms.ts; endpoint in src/config/site.ts. */
+import Ph from './Ph.astro';
+import { forms } from '../config/site';
+interface Props { kind: 'contact' | 'partner'; topics: string[]; title?: string; id?: string }
+const { kind, topics, title, id = kind } = Astro.props;
+const endpoint = forms[kind];
+---
+<form class="card enquiry" method="post" action={endpoint || undefined} data-form data-endpoint={endpoint} novalidate aria-labelledby={title ? `${id}-title` : undefined}>
+  {title && <h2 id={`${id}-title`} class="form-title">{title}</h2>}
+  <div class="row-2">
+    <div class="field">
+      <label for={`${id}-name`}>Name</label>
+      <input class="input" id={`${id}-name`} name="name" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for={`${id}-email`}>Email</label>
+      <input class="input" id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+    </div>
+  </div>
+  {kind === 'partner' && (
+    <div class="field">
+      <label for={`${id}-org`}>Organisation</label>
+      <input class="input" id={`${id}-org`} name="organisation" autocomplete="organization" required />
+    </div>
+  )}
+  <div class="field">
+    <label for={`${id}-topic`}>{kind === 'partner' ? 'I would like to' : 'Topic'}</label>
+    <select class="input" id={`${id}-topic`} name="topic">
+      {topics.map((t) => <option>{t}</option>)}
+    </select>
+  </div>
+  <div class="field">
+    <label for={`${id}-message`}>Message</label>
+    <textarea class="input" id={`${id}-message`} name="message" rows="5" required></textarea>
+  </div>
+  <div class="field check">
+    <input type="checkbox" id={`${id}-consent`} name="consent" required />
+    <label for={`${id}-consent`}>I agree that Trust Mandate Africa may use these details to reply to me. See the <a href="/governance#privacy">Privacy Notice</a>.</label>
+  </div>
+  <div class="actions">
+    <button class="btn" type="submit">{kind === 'partner' ? 'Send enquiry' : 'Send message'}</button>
+  </div>
+  {!endpoint && <p class="form-note"><Ph>Not connected yet</Ph> Messages are not sent until a form endpoint is set.</p>}
+  <p class="form-status" role="status" data-status hidden></p>
+</form>
+<style>
+  .enquiry { display: grid; gap: 20px; padding: clamp(24px, 3.4vw, 40px); border-radius: 24px; }
+  .form-title { font-size: 26px; }
+  .row-2 { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .check { grid-template-columns: 24px 1fr; align-items: start; gap: 12px; }
+  .check input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--accent); }
+  .check label { font-weight: 400; font-size: 16px; color: var(--muted); }
+  .check :global(.field-error) { grid-column: 2; }
+</style>
+<script>import '../scripts/forms';</script>

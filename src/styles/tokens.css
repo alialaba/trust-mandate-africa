@@ -1,0 +1,91 @@
+/* Trust Mandate Africa: design tokens. Light is default; dark via [data-theme="dark"] or the OS setting. */
+:root {
+  color-scheme: light;
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --ink: #0E1A2C;
+  --muted: #56637A;
+  --line: #D9DFE8;
+  --accent: #0A6B59;
+  --on-accent: #FFFFFF;
+  --signal: #B7790A;
+  --soft: #E7F1EE;
+
+  /* Fixed ink surfaces (hero, footer, evidence card, area 06…) stay dark in both themes */
+  --navy: #0E1A2C;
+  --navy-2: #1B2A44;
+  --on-navy: #FFFFFF;
+  --lead-on-ink: #B8C3D6;
+  --line-on-ink: #24344F;
+  --mint: #3FC8A8;
+  --on-mint: #06231C;
+  --amber-bright: #F0B93A;
+  --field-border: #C4CCD8;
+  --header-bg: #FFFFFF;
+  --ink-card-border: #0E1A2C;
+
+  /* Area code: colour / tint / text-on-tint */
+  --a1: #0A6B59; --a1-tint: #E7F1EE; --a1-text: #0A6B59;
+  --a2: #3B5BDB; --a2-tint: #E8EDFC; --a2-text: #3B5BDB;
+  --a3: #C2410C; --a3-tint: #FBEDE6; --a3-text: #C2410C;
+  --a4: #7C3AED; --a4-tint: #F1EAFD; --a4-text: #7C3AED;
+  --a5: #B7790A; --a5-tint: #FBF2DF; --a5-text: #8A5A00;
+  --a6: #0E1A2C; --a6-tint: #1B2A44; --a6-text: #F0B93A;
+
+  /* Placeholders */
+  --ph-bg: #FBF2DF; --ph-text: #7A5200; --ph-border: #B7790A;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', 'Bricolage Fallback', system-ui, sans-serif;
+  --font-body: 'Source Sans 3', 'Source Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-h1: clamp(40px, 5.4vw, 70px);
+  --fs-h2: clamp(30px, 3.4vw, 44px);
+  --fs-card: clamp(20px, 1.6vw, 22px);
+  --fs-lead: 19px;
+  --fs-body: 17px;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --radius: 20px;
+  --radius-lg: 32px;
+  --section-y: clamp(64px, 9vw, 112px);
+  --header-h: 76px;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --shadow-soft: 0 18px 40px -18px rgb(14 26 44 / .22);
+  --shadow-card: 0 24px 60px -24px rgb(14 26 44 / .35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0B1322; --surface: #121D31; --ink: #E9EEF6; --muted: #9BA8BE; --line: #23324B;
+    --accent: #3FC8A8; --on-accent: #06231C; --signal: #F0B93A; --soft: #12302B;
+    --field-border: #34466A; --header-bg: #0F1829; --ink-card-border: #23324B;
+    --a1: #3FC8A8; --a1-tint: #12302B; --a1-text: #3FC8A8;
+    --a2: #8EA6FF; --a2-tint: #1B2547; --a2-text: #A9BBFF;
+    --a3: #FF8A5C; --a3-tint: #3A2219; --a3-text: #FF9E78;
+    --a4: #B794F6; --a4-tint: #2A1F45; --a4-text: #C7AAFA;
+    --a5: #F0B93A; --a5-tint: #33290F; --a5-text: #F0B93A;
+    --ph-bg: #2A2A1E; --ph-text: #F0B93A; --ph-border: #8A6A1F;
+    --shadow-soft: 0 18px 40px -18px rgb(0 0 0 / .6);
+    --shadow-card: 0 24px 60px -24px rgb(0 0 0 / .7);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B1322; --surface: #121D31; --ink: #E9EEF6; --muted: #9BA8BE; --line: #23324B;
+  --accent: #3FC8A8; --on-accent: #06231C; --signal: #F0B93A; --soft: #12302B;
+  --field-border: #34466A; --header-bg: #0F1829; --ink-card-border: #23324B;
+  --a1: #3FC8A8; --a1-tint: #12302B; --a1-text: #3FC8A8;
+  --a2: #8EA6FF; --a2-tint: #1B2547; --a2-text: #A9BBFF;
+  --a3: #FF8A5C; --a3-tint: #3A2219; --a3-text: #FF9E78;
+  --a4: #B794F6; --a4-tint: #2A1F45; --a4-text: #C7AAFA;
+  --a5: #F0B93A; --a5-tint: #33290F; --a5-text: #F0B93A;
+  --ph-bg: #2A2A1E; --ph-text: #F0B93A; --ph-border: #8A6A1F;
+  --shadow-soft: 0 18px 40px -18px rgb(0 0 0 / .6);
+  --shadow-card: 0 24px 60px -24px rgb(0 0 0 / .7);
+}

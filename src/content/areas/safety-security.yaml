@@ -1,0 +1,9 @@
+number: 3
+name: Safety & Security
+icon: shield-check
+question: How do we keep powerful systems safe and reliable?
+summary: Keeping powerful systems safe, reliable and accountable.
+programs:
+  - { name: Frontier AI Safety Leaders’ Summit }
+  - { name: National AI Crisis Simulation }
+  - { name: Red Team Live }

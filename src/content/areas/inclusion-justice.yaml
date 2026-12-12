@@ -1,0 +1,9 @@
+number: 6
+name: Inclusion & Justice
+icon: users
+question: Who is left out, and how do we include them?
+summary: Making sure no one is left out of AI’s benefits or protections.
+programs:
+  - { name: Digital Divide Investment Summit }
+  - { name: The Equity Dividend }
+  - { name: AI for Africa Watch-Party Summit, slug: ai-for-africa-watch-party-summit }

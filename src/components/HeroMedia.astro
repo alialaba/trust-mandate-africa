@@ -1,0 +1,26 @@
+---
+/**
+ * Hero image, 4:5. Drop a photo at src/assets/hero.jpg (or .png/.webp/.jpeg) and it is served
+ * as <picture> with AVIF + WebP and explicit width/height. Until then, a labelled placeholder shows.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { alt?: string; label?: string; file?: string }
+const { alt = 'People around a table, mid-conversation', label = 'Hero photo: people around a table, mid-conversation', file = 'hero' } = Astro.props;
+const found = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpg,jpeg,png,webp}', { eager: true });
+const key = Object.keys(found).find((k) => k.split('/').pop()!.replace(/\.\w+$/, '') === file);
+const img = key ? found[key].default : null;
+---
+<div class="hero-media">
+  {img ? (
+    <Picture src={img} alt={alt} formats={['avif', 'webp']} widths={[400, 640, 880, 1120]} sizes="(min-width: 860px) 560px, 100vw" width={880} height={1100} loading="eager" fetchpriority="high" class="hero-img" />
+  ) : (
+    <div class="hero-ph" role="img" aria-label={label}><span>{label}</span></div>
+  )}
+  <slot />
+</div>
+<style>
+  .hero-media { position: relative; }
+  .hero-media :global(.hero-img), .hero-ph { width: 100%; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); object-fit: cover; }
+  .hero-ph { display: grid; place-items: center; background: #1B2A48; color: #9BA8BE; text-align: center; padding: 24px; font-size: 16px; }
+</style>

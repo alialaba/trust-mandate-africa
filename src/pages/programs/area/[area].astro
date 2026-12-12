@@ -1,0 +1,10 @@
+---
+import ProgramsView from '../../../components/ProgramsView.astro';
+import { getAreas } from '../../../lib';
+export async function getStaticPaths() {
+  const areas = await getAreas();
+  return areas.map((a) => ({ params: { area: a.id } }));
+}
+const { area } = Astro.params;
+---
+<ProgramsView activeArea={area} />

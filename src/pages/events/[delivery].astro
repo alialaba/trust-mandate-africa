@@ -1,0 +1,9 @@
+---
+import EventsView from '../../components/EventsView.astro';
+import { deliveryLabels } from '../../lib';
+export function getStaticPaths() {
+  return Object.keys(deliveryLabels).map((delivery) => ({ params: { delivery } }));
+}
+const { delivery } = Astro.params;
+---
+<EventsView active={delivery} />

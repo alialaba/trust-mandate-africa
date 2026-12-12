@@ -1,0 +1,56 @@
+---
+import { forms } from '../config/site';
+import Ph from './Ph.astro';
+const endpoint = forms.newsletter;
+---
+<section class="card newsletter reveal" aria-labelledby="nl-title">
+  <svg class="envelope" viewBox="0 0 140 110" width="140" height="110" aria-hidden="true" focusable="false">
+    <circle cx="10" cy="12" r="6" fill="var(--a2)" />
+    <circle cx="31" cy="6" r="4" fill="var(--a3)" />
+    <rect x="4" y="24" width="122" height="78" rx="10" fill="var(--soft)" stroke="var(--accent)" stroke-width="2.5" />
+    <path d="M6 28l59 42 59-42" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" />
+    <circle cx="112" cy="22" r="17" fill="var(--amber-bright)" />
+    <circle cx="129" cy="106" r="5" fill="var(--a4)" />
+  </svg>
+  <div class="intro">
+    <span class="eyebrow">Latest from Trust Mandate Africa</span>
+    <h2 id="nl-title">Our first publications are on their way</h2>
+    <p class="muted">Statements, reports and recordings will appear here. Join the list to read them first.</p>
+  </div>
+  <form class="nl-form" method="post" action={endpoint || undefined} data-form data-endpoint={endpoint} novalidate>
+    <div class="field">
+      <label for="nl-name">Name</label>
+      <input class="input" id="nl-name" name="name" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for="nl-email">Email</label>
+      <input class="input" id="nl-email" name="email" type="email" autocomplete="email" required />
+    </div>
+    <div class="field">
+      <label for="nl-role">I am a</label>
+      <select class="input" id="nl-role" name="role">
+        <option>Regulator</option>
+        <option>Policymaker</option>
+        <option>Technology or AI company</option>
+        <option>Researcher or educator</option>
+        <option>Civil society or community member</option>
+        <option>Young leader or student</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <button class="btn nl-submit" type="submit">Join the list</button>
+    {!endpoint && <p class="form-note span-2"><Ph>Not connected yet</Ph> Sign-ups are not saved until a newsletter endpoint is set.</p>}
+    <p class="form-status span-2" role="status" data-status hidden></p>
+  </form>
+</section>
+<style>
+  .newsletter { display: grid; gap: 28px 40px; align-items: center; padding: clamp(24px, 4vw, 56px); border-radius: var(--radius-lg); }
+  @media (min-width: 1024px) { .newsletter { grid-template-columns: auto 1fr 1.15fr; } }
+  .envelope { width: 120px; height: auto; }
+  h2 { font-size: clamp(26px, 2.6vw, 34px); }
+  .intro .muted { margin-top: 10px; }
+  .nl-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; align-items: end; }
+  .span-2 { grid-column: 1 / -1; }
+  @media (max-width: 520px) { .nl-form { grid-template-columns: 1fr; } }
+</style>
+<script>import '../scripts/forms';</script>

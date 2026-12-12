@@ -1,0 +1,9 @@
+number: 4
+name: Privacy, Data & Sovereignty
+icon: lock
+question: Who controls data, and on what terms?
+summary: Who controls data, and on what terms.
+programs:
+  - { name: Data Sovereignty Summit }
+  - { name: Privacy Town Hall }
+  - { name: Privacy-Preserving AI Masterclass }

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Heading from '../components/Heading.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import CtaBand from '../components/CtaBand.astro';
+const ways = [
+  { icon: 'calendar', area: 1, title: 'Take part', text: 'Join a program in person or online.', href: '/events', cta: 'See events' },
+  { icon: 'mic', area: 2, title: 'Speak and partner', text: 'Take a seat, sponsor a program or give in kind.', href: '/partner', cta: 'Partner with us' },
+  { icon: 'graduation-cap', area: 4, title: 'Fellowships', text: 'Fellowship and masterclass places for early-career leaders.', href: '/fellowships', cta: 'About fellowships' },
+  { icon: 'heart', area: 5, title: 'Give', text: 'Your gift pays for rooms, recordings and the work of making sure the right people are heard.', href: '/donate', cta: 'Donate' },
+];
+---
+<Base title="Get involved" description="Take part, speak, partner or give.">
+  <PageHero title="Get involved" lead="Take part, speak, partner or give." crumbs={[{ label: 'Get involved' }]} />
+
+  <section class="section section--surface" aria-labelledby="ways-title">
+    <div class="container">
+      <h2 id="ways-title" class="visually-hidden">Ways to get involved</h2>
+      <ul class="grid grid-4 ways">
+        {ways.map((w, i) => (
+          <li class="card card--lift reveal" style={`--i:${i}`} data-area={w.area}>
+            <span class="icon-tile"><Icon name={w.icon} size={24} /></span>
+            <h3><a class="stretched" href={w.href}>{w.title}</a></h3>
+            <p class="muted">{w.text}</p>
+            <span class="go" aria-hidden="true">{w.cta} <Icon name="arrow-right" size={16} class="arrow" /></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="volunteer" class="section section--soft" aria-labelledby="volunteer-title">
+    <div class="container two-col">
+      <div>
+        <span class="eyebrow">Volunteer</span>
+        <Heading id="volunteer-title" lines={['Help run the room']} />
+      </div>
+      <div class="reveal vol">
+        <p class="lead">Volunteers help with hubs, captions, translation and logistics. <Ph>[Volunteer roles and time commitment]</Ph></p>
+        <a href="/contact" class="btn">Offer to volunteer <Icon name="arrow-right" size={18} class="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bg">
+    <div class="container"><NewsletterForm /></div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .ways { list-style: none; }
+  .ways .card { display: flex; flex-direction: column; gap: 14px; }
+  .ways h3 a { color: var(--ink); text-decoration: none; }
+  .ways p { flex: 1; }
+  .go { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--tone-text); margin-top: 8px; }
+  .two-col { display: grid; gap: 28px; }
+  @media (min-width: 960px) { .two-col { grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; } }
+  .vol { display: grid; gap: 24px; justify-items: start; }
+</style>

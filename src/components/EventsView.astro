@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+import ProgramCard from './ProgramCard.astro';
+import EmptyState from './EmptyState.astro';
+import NewsletterForm from './NewsletterForm.astro';
+import CtaBand from './CtaBand.astro';
+import { getEvents, deliveryLabels, formatDate } from '../lib';
+interface Props { active?: string }
+const { active } = Astro.props;
+const events = await getEvents();
+const shown = active ? events.filter((e) => e.programEntry.data.delivery === active) : events;
+const filters = Object.entries(deliveryLabels);
+const label = active ? deliveryLabels[active] : undefined;
+---
+<Base title={label ? `${label} events` : 'Events'} description="Programs on the calendar. Take part in person, online or at a local watch-party hub.">
+  <PageHero title="Events" lead="Programs on the calendar. Take part in person, online or at a local watch-party hub." crumbs={[{ label: 'Events' }]} />
+
+  <section class="section section--surface" aria-labelledby="list-title" id="list">
+    <div class="container">
+      <div class="section-head">
+        <div><Heading id="list-title" lines={['Coming up']} /></div>
+        <p class="muted" aria-live="polite" data-count>{shown.length} of {events.length} shown</p>
+      </div>
+      <nav aria-label="Filter by how to take part">
+        <ul class="chips" data-filter-chips data-base="/events" data-path="/events/" data-anchor="#list">
+          <li><a class="chip" href="/events#list" data-filter="" aria-current={!active ? 'page' : undefined}>All events</a></li>
+          {filters.map(([key, name]) => (
+            <li><a class="chip" href={`/events/${key}#list`} data-filter={key} aria-current={active === key ? 'page' : undefined}><Icon name={key === 'online' ? 'wifi' : key === 'hybrid' ? 'globe' : 'map-pin'} size={18} />{name}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="grid grid-4 list" data-filter-list>
+        {events.map((e, i) => {
+          const p = e.programEntry;
+          return (
+            <div class="item" data-key={p.data.delivery} hidden={!shown.includes(e) || undefined}>
+              <ProgramCard slug={p.id} title={p.data.title} areaName={p.areaEntry.data.name} areaNumber={p.areaEntry.data.number} areaSlug={p.areaEntry.id} status={p.data.status} format={p.data.format} summary={p.data.summary} date={formatDate(e.data.date, e.data.displayDate)} i={i} />
+            </div>
+          );
+        })}
+      </div>
+      <div class="empty-wrap" data-empty hidden={shown.length > 0 || undefined}>
+        <EmptyState title="Nothing scheduled here yet" text="Dates are being confirmed. Join the list and we will tell you when seats open.">
+          <a href="/events#list" class="btn btn--secondary btn--sm">Show all events</a>
+        </EmptyState>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="access-title">
+    <div class="container access">
+      <div>
+        <span class="eyebrow">Taking part</span>
+        <Heading id="access-title" lines={['Everyone can take part online']} />
+      </div>
+      <ul class="grid grid-3 access-list">
+        <li class="card reveal" data-area="1"><span class="icon-tile icon-tile--sm"><Icon name="captions" /></span><p>Live captions and interpretation in Hausa, Yoruba, Igbo, Nigerian Pidgin and French.</p></li>
+        <li class="card reveal" style="--i:1" data-area="2"><span class="icon-tile icon-tile--sm"><Icon name="wifi" /></span><p>Local watch-party hubs and low-bandwidth access for people with limited connectivity.</p></li>
+        <li class="card reveal" style="--i:2" data-area="3"><span class="icon-tile icon-tile--sm"><Icon name="map-pin" /></span><p>Travel and connectivity support so people with lived experience can take part.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--bg">
+    <div class="container"><NewsletterForm /></div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .list { margin-top: 28px; }
+  .item { display: grid; }
+  .empty-wrap { margin-top: 28px; }
+  .access { display: grid; gap: 32px; }
+  .access-list { list-style: none; }
+  .access-list .card { display: flex; gap: 16px; align-items: start; }
+</style>
+<script>import '../scripts/filter';</script>

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Heading from '../components/Heading.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+const ways = [
+  { icon: 'mic', area: 1, title: 'Speak', text: 'Take a named seat at a roundtable, hearing, simulation or debate.' },
+  { icon: 'star', area: 2, title: 'Sponsor a program or fellowship', text: 'Fund the rooms, recordings and places that make a program possible.' },
+  { icon: 'gift', area: 3, title: 'Give in kind', text: 'A video platform, captioning, translation or venue.' },
+  { icon: 'wifi', area: 4, title: 'Host a watch-party hub', text: 'Open a local hub so people with limited connectivity can take part.' },
+];
+---
+<Base title="Speak and partner" description="Speak at a program, sponsor a program or fellowship, give in kind or host a watch-party hub.">
+  <PageHero title="Speak and partner" lead="Help us convene the conversations AI needs: speak, sponsor a program or fellowship, give in kind or host a hub." crumbs={[{ href: '/get-involved', label: 'Get involved' }, { label: 'Speak and partner' }]} />
+
+  <section class="section section--surface" aria-labelledby="ways-title">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Ways to partner</span><Heading id="ways-title" lines={['Four ways to work with us']} /></div></div>
+      <ul class="grid grid-4 ways">
+        {ways.map((w, i) => (
+          <li class="card reveal" style={`--i:${i}`} data-area={w.area}>
+            <span class="icon-tile icon-tile--sm"><Icon name={w.icon} /></span>
+            <h3>{w.title}</h3>
+            <p class="muted">{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--bg" aria-labelledby="independence-title">
+    <div class="container two-col">
+      <div>
+        <span class="eyebrow">Independence</span>
+        <Heading id="independence-title" lines={['Partners fund the room,', 'not the result']} />
+        <div class="card card--ink on-ink indep reveal">
+          <Icon name="shield" size={26} />
+          <p>No sponsor chooses our speakers, topics or conclusions. No donor can buy influence over what we say or who we invite. <Ph>[Confirm with trustees]</Ph></p>
+        </div>
+        <p class="muted note reveal">We will list our major supporters. <Ph>[Confirm]</Ph></p>
+      </div>
+      <EnquiryForm kind="partner" id="partner" title="Partner enquiry" topics={['Speak at a program', 'Sponsor a program or fellowship', 'Give in kind', 'Host a watch-party hub', 'Something else']} />
+    </div>
+  </section>
+</Base>
+<style>
+  .ways { list-style: none; }
+  .ways .card { display: grid; gap: 14px; align-content: start; }
+  .two-col { display: grid; gap: 40px; }
+  @media (min-width: 960px) { .two-col { grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; } }
+  .indep { display: flex; gap: 16px; align-items: start; margin-top: 28px; color: var(--lead-on-ink); }
+  .indep :global(svg) { flex: none; color: var(--amber-bright); }
+  .note { margin-top: 16px; }
+</style>

@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Heading from '../components/Heading.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import SeatRing from '../components/SeatRing.astro';
+import CtaBand from '../components/CtaBand.astro';
+const values = [
+  { icon: 'shield', title: 'Independent', text: 'No sponsor chooses our speakers, topics or conclusions.', confirm: true },
+  { icon: 'message-circle', title: 'Honest about disagreement', text: 'We record dissent in every result.' },
+  { icon: 'search', title: 'Evidence first', text: 'We start from real cases and real data.' },
+  { icon: 'globe', title: 'Inclusive by design', text: 'Communities speak first, and everyone can take part online.' },
+];
+const people = ['[Founder name]', '[Trustee name]', '[Trustee name]', '[Trustee name]'];
+---
+<Base title="About" description="Trust Mandate Africa is an independent non-profit, rooted in Africa, that convenes the conversations AI needs.">
+  <PageHero eyebrow="Our story" title={['An independent non-profit,', 'rooted in Africa']} lead="Trust Mandate Africa brings regulators, technology companies, researchers and communities into the same room, in person and online, to agree what fair, safe and rights-respecting AI should look like." crumbs={[{ label: 'About' }]}>
+    <SeatRing slot="aside" size={200} />
+  </PageHero>
+
+  <section class="section section--surface" aria-labelledby="why-title">
+    <div class="container two-col">
+      <div style="--eyebrow: var(--a3-text)">
+        <span class="eyebrow">Why we exist</span>
+        <Heading id="why-title" lines={['AI is already deciding things.', 'The rules have not caught up.']} />
+      </div>
+      <div class="prose reveal">
+        <p class="lead">Trust Mandate Africa exists to bring the right people together before the next system is built.</p>
+        <p><Ph>[Founding story: who started Trust Mandate Africa, when and why]</Ph></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bg" aria-labelledby="values-title">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">What we stand for</span><Heading id="values-title" lines={['How we work']} /></div></div>
+      <ul class="grid grid-4 values">
+        {values.map((v, i) => (
+          <li class="card reveal" style={`--i:${i}`}>
+            <Icon name={v.icon} size={24} class="v-icon" />
+            <h3>{v.title}</h3>
+            <p class="muted">{v.text}{v.confirm && <> <Ph>[Confirm with trustees]</Ph></>}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="people-title">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Who we are</span><Heading id="people-title" lines={['Founders and trustees']} /></div>
+        <a href="/governance" class="link-arrow">Governance and transparency <Icon name="arrow-right" size={18} class="arrow" /></a>
+      </div>
+      <ul class="grid grid-4 people">
+        {people.map((p, i) => (
+          <li class="card person reveal" style={`--i:${i}`}>
+            <span class="avatar" aria-hidden="true"><SeatRing size={56} /></span>
+            <p class="name"><Ph>{p}</Ph></p>
+            <p class="muted"><Ph>[Role]</Ph></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .two-col { display: grid; gap: 32px; }
+  @media (min-width: 960px) { .two-col { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } }
+  .prose { display: grid; gap: 18px; }
+  .values { list-style: none; }
+  .values :global(.v-icon) { color: var(--accent); margin-bottom: 20px; }
+  .values h3 { margin-bottom: 8px; }
+  .people { list-style: none; }
+  .person { display: grid; gap: 6px; justify-items: start; }
+  .avatar { margin-bottom: 10px; }
+  .name { font-weight: 700; }
+</style>

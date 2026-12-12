@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import Ph from './Ph.astro';
+interface Props {
+  slug: string; title: string; areaName: string; areaNumber: number; areaSlug: string; status: string;
+  format: string; summary: string; date?: string | null; showDate?: boolean; linkLabel?: string;
+  metaIcon?: 'calendar' | 'clock'; i?: number; delivery?: string;
+}
+const { slug, title, areaName, areaNumber, areaSlug, status, format, summary, date = null, showDate = true, linkLabel = 'View', metaIcon = 'calendar', i = 0, delivery } = Astro.props;
+---
+<article class="card card--lift program-card reveal" data-area={areaNumber} data-area-slug={areaSlug} data-delivery={delivery} style={`--i:${i}`}>
+  <div class="head">
+    <span class="area"><span class:list={['dot', { 'dot--ring': areaNumber === 6 }]}></span>{areaName}</span>
+    <span class="badge">{status}</span>
+  </div>
+  <h3><a class="stretched" href={`/programs/${slug}`}>{title}</a></h3>
+  <p class="meta"><Icon name={metaIcon} size={16} />{format}</p>
+  <p class="summary">{summary}</p>
+  <div class:list={['foot', { 'foot--rule': showDate }]}>
+    {showDate && (date ? <span class="date">{date}</span> : <Ph>[Date]</Ph>)}
+    <span class="view">{linkLabel} <Icon name="arrow-right" size={16} class="arrow" /></span>
+  </div>
+</article>
+<style>
+  .program-card { display: flex; flex-direction: column; padding: 24px; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .area { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.35; }
+  h3 { font-size: clamp(20px, 1.6vw, 22px); }
+  h3 a { color: var(--ink); text-decoration: none; }
+  .meta { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 15px; color: var(--muted); }
+  .meta :global(svg) { flex: none; }
+  .summary { margin-top: 14px; color: var(--muted); flex: 1; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; min-height: 44px; }
+  .foot--rule { border-top: 1px solid var(--line); padding-top: 16px; }
+  .view { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); }
+  .foot--rule .view { margin-left: auto; }
+  .date { font-weight: 600; }
+</style>

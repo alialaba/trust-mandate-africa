@@ -1,0 +1,9 @@
+number: 2
+name: Governance & Regulation
+icon: landmark
+question: Who writes, enforces and buys against AI rules?
+summary: Turning national strategies into workable rules and standards.
+programs:
+  - { name: National AI Strategy Ministerial Dialogue }
+  - { name: The Global Regulators’ Virtual Roundtable }
+  - { name: Standards Policy Sprint }

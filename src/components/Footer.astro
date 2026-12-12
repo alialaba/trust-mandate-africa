@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import Ph from './Ph.astro';
+import Rings from './Rings.astro';
+import { footerNav, site } from '../config/site';
+---
+<footer class="site-footer on-ink">
+  <Rings class="footer-rings" size={360} opacity={0.3} />
+  <div class="container footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" aria-label="Trust Mandate Africa, home" class="footer-logo"><Logo variant="footer" /></a>
+        <p>Making AI trustworthy, one hard conversation at a time.</p>
+      </div>
+      {footerNav.map((col) => (
+        <nav aria-label={col.title}>
+          <h2 class="footer-title">{col.title}</h2>
+          <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <p class="footer-legal">
+      Trust Mandate Africa is a non-profit organisation registered in Nigeria. Registration number {site.registrationNumber ?? <Ph>[number]</Ph>}.
+      © {site.copyrightYear ?? <Ph>[year]</Ph>} Trust Mandate Africa. We use only the cookies we need to run this site.
+      <a href="/governance#privacy">Privacy Notice</a> · <a href="/governance#code-of-conduct">Code of Conduct</a>
+    </p>
+  </div>
+</footer>
+<style>
+  .site-footer { position: relative; overflow: hidden; background: var(--navy); color: var(--lead-on-ink); padding-block: 72px 40px; }
+  .footer-rings { right: -150px; top: -10px; }
+  .footer-inner { position: relative; z-index: 1; }
+  .footer-grid { display: grid; gap: 36px 24px; grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  @media (min-width: 860px) { .footer-grid { grid-template-columns: 1.1fr 1fr 1fr 1fr; } .footer-brand { grid-column: auto; } }
+  .footer-logo { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
+  .footer-brand p { margin-top: 14px; max-width: 30ch; }
+  .footer-title { font: 700 13px/1.3 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: #9BA8BE; margin-bottom: 10px; }
+  ul { list-style: none; }
+  li a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  .footer-legal { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line-on-ink); font-size: 15px; }
+  .footer-legal a { color: var(--lead-on-ink); display: inline-block; padding-block: 10px; }
+  .footer-legal a:hover { color: #fff; }
+</style>

@@ -1,0 +1,10 @@
+---
+/** Faint concentric rings from the seat motif. Purely decorative. */
+interface Props { class?: string; size?: number; tone?: string; opacity?: number }
+const { class: cls, size = 520, tone = 'var(--mint)', opacity = 0.35 } = Astro.props;
+---
+<svg class:list={['rings', cls]} width={size} height={size} viewBox="0 0 200 200" aria-hidden="true" focusable="false" style={`color:${tone};opacity:${opacity}`}>
+  <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width=".7" />
+  <circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0 7" />
+  <circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" stroke-width=".5" />
+</svg>

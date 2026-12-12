@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EmptyState from '../components/EmptyState.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+const types = ['All', 'Statements', 'Reports', 'Scorecards', 'Recordings'];
+---
+<Base title="Insights" description="Statements, reports and recordings from Trust Mandate Africa programs.">
+  <PageHero title="Insights" lead="Statements, reports and recordings will appear here. Join the list to read them first." crumbs={[{ label: 'Insights' }]} />
+  <section class="section section--surface" aria-labelledby="pubs-title">
+    <div class="container">
+      <h2 id="pubs-title" class="visually-hidden">Publications</h2>
+      <ul class="chips" aria-label="Publication types">
+        {types.map((t, i) => <li><span class="chip chip--static" aria-current={i === 0 ? 'true' : undefined}>{t}</span></li>)}
+      </ul>
+      <div class="empty-wrap">
+        <EmptyState title="Our first publications are on their way" text="Every program ends with a public result. Any disagreement is recorded, not hidden.">
+          <a href="#nl-title" class="btn btn--secondary btn--sm">Join the list</a>
+        </EmptyState>
+      </div>
+    </div>
+  </section>
+  <section class="section section--bg">
+    <div class="container"><NewsletterForm /></div>
+  </section>
+</Base>
+<style>
+  .empty-wrap { margin-top: 28px; }
+  .chip--static { cursor: default; }
+  .chip--static:hover { transform: none; }
+  .chip--static[aria-current] { background: var(--navy); color: #fff; border-color: var(--navy); }
+</style>

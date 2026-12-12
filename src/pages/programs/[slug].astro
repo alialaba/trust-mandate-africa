@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Ph from '../../components/Ph.astro';
+import SeatRing from '../../components/SeatRing.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { render } from 'astro:content';
+import { getPrograms, getEvents, deliveryLabels, formatDate } from '../../lib';
+
+export async function getStaticPaths() {
+  const programs = await getPrograms();
+  return programs.map((p) => ({ params: { slug: p.id }, props: { program: p } }));
+}
+const { program } = Astro.props as { program: Awaited<ReturnType<typeof getPrograms>>[number] };
+const { Content } = await render(program);
+const area = program.areaEntry;
+const event = (await getEvents()).find((e) => e.programEntry.id === program.id);
+const date = event ? formatDate(event.data.date, event.data.displayDate) : program.data.date;
+const location = event?.data.location ?? program.data.location;
+const phaseNames = ['', 'Foundation', 'High-profile', 'Global virtual series'];
+const isRoundtable = program.id === 'whose-fairness';
+---
+<Base title={program.data.title} description={program.data.summary}>
+  <PageHero title={program.data.title} lead={program.data.summary} crumbs={[{ href: '/programs', label: 'Programs' }, { label: program.data.title }]}>
+    <div class="tags" data-area={area.data.number}>
+      <a class="area-link" href={`/programs/area/${area.id}#library`}><span class:list={['dot', { 'dot--ring': area.data.number === 6 }]}></span>{area.data.name}</a>
+      <span class="badge">{program.data.status}</span>
+    </div>
+  </PageHero>
+
+  <section class="section section--surface" aria-labelledby="details-title">
+    <div class="container detail-grid">
+      <div class="prose reveal">
+        <h2 id="details-title" class="visually-hidden">About this program</h2>
+        <Content />
+        {isRoundtable && (
+          <figure class="seats-fig">
+            <SeatRing size={180} />
+            <figcaption>20 seats, every one named. <Ph>[Seat allocation by group: confirm]</Ph></figcaption>
+          </figure>
+        )}
+      </div>
+      <aside class="card facts reveal" style="--i:1" aria-label="Program details">
+        <dl>
+          <div><dt><Icon name="clock" size={18} />Format</dt><dd>{program.data.format}</dd></div>
+          <div><dt><Icon name={program.data.delivery === 'online' ? 'wifi' : 'map-pin'} size={18} />Delivery</dt><dd>{deliveryLabels[program.data.delivery]}</dd></div>
+          <div><dt><Icon name="calendar" size={18} />Date</dt><dd>{date ?? <Ph>[Date]</Ph>}</dd></div>
+          <div><dt><Icon name="map-pin" size={18} />Location</dt><dd>{location ?? <Ph>[Location]</Ph>}</dd></div>
+          <div><dt><Icon name="file-text" size={18} />Phase</dt><dd>{program.data.phase} · {phaseNames[program.data.phase]}</dd></div>
+          {program.data.audience.length > 0 && <div><dt><Icon name="users" size={18} />Who takes part</dt><dd>{program.data.audience.join(', ')}</dd></div>}
+        </dl>
+        <a class="btn facts-btn" href="/contact">Register interest <Icon name="arrow-right" size={18} class="arrow" /></a>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .tags { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+  .area-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
+  .area-link:hover { border-color: var(--tone); }
+  .detail-grid { display: grid; gap: 40px; align-items: start; }
+  @media (min-width: 960px) { .detail-grid { grid-template-columns: 1.4fr 1fr; gap: 64px; } }
+  .prose { font-size: 18px; max-width: 40em; }
+  .prose :global(p + p) { margin-top: 1em; }
+  .seats-fig { margin: 36px 0 0; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .seats-fig figcaption { color: var(--muted); max-width: 22em; }
+  .facts dl { margin: 0; display: grid; gap: 18px; }
+  .facts dt { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; }
+  .facts dd { margin: 4px 0 0 26px; font-weight: 600; }
+  .facts-btn { margin-top: 28px; width: 100%; }
+</style>

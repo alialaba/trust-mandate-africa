@@ -1,0 +1,36 @@
+---
+/** Header for pages without their own approved hero: breadcrumb, H1 (line reveal), lead. */
+import Heading from './Heading.astro';
+interface Props { title: string | string[]; lead?: string; crumbs?: { href?: string; label: string }[]; eyebrow?: string }
+const { title, lead, crumbs = [], eyebrow } = Astro.props;
+const lines = Array.isArray(title) ? title : [title];
+const trail = [{ href: '/', label: 'Home' }, ...crumbs];
+---
+<section class="section section--bg page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="crumbs">
+      {trail.map((c, i) => (
+        <>{i > 0 && ' / '}{c.href && i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>
+      ))}
+    </nav>
+    <div class="ph-grid">
+      <div>
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <Heading as="h1" id="page-title" hero lines={lines} />
+        {lead && <p class="lead hero-lead">{lead}</p>}
+      </div>
+      <slot name="aside" />
+    </div>
+    <slot />
+  </div>
+</section>
+<style>
+  .page-hero { padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); }
+  .crumbs { font-size: 16px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--accent); text-decoration: none; display: inline-block; padding-block: 10px; }
+  .crumbs a:hover { text-decoration: underline; }
+  .ph-grid { display: grid; gap: 28px; align-items: end; }
+  @media (min-width: 860px) { .ph-grid:has(> :nth-child(2)) { grid-template-columns: 1fr auto; } }
+  h1 { max-width: 16em; }
+  .hero-lead { margin-top: 22px; max-width: 36em; }
+</style>

@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Heading from '../components/Heading.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+import { getPrograms } from '../lib';
+const masterclass = (await getPrograms()).find((p) => p.id === 'ethics-in-the-making');
+const steps = [
+  { icon: 'file-text', title: 'Apply', text: '[How to apply and what to send]' },
+  { icon: 'users', title: 'Join a cohort', text: '[Cohort size and length]' },
+  { icon: 'message-circle', title: 'Take a seat', text: '[What fellows do at programs]' },
+  { icon: 'graduation-cap', title: 'Publish', text: '[What fellows produce]' },
+];
+---
+<Base title="Fellowships" description="Fellowship and masterclass places for early-career leaders.">
+  <PageHero title="Fellowships" lead="Fellowship and masterclass places for early-career leaders." crumbs={[{ label: 'Fellowships' }]} />
+
+  <section class="section section--surface" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">How it works</span><Heading id="how-title" lines={['From application to publication']} /></div></div>
+      <ol class="grid grid-4 steps">
+        {steps.map((s, i) => (
+          <li class="card reveal" style={`--i:${i}`} data-area={i + 1}>
+            <span class="icon-tile icon-tile--sm"><Icon name={s.icon} /></span>
+            <h3>{s.title}</h3>
+            <p><Ph>{s.text}</Ph></p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft" aria-labelledby="who-title">
+    <div class="container two-col">
+      <div>
+        <span class="eyebrow">Who can apply</span>
+        <Heading id="who-title" lines={['Young leaders and students']} />
+        <p class="lead who-lead reveal"><Ph>[Eligibility: age, location, background]</Ph></p>
+        <dl class="facts reveal">
+          <div><dt>Applications open</dt><dd><Ph>[Date]</Ph></dd></div>
+          <div><dt>Closing date</dt><dd><Ph>[Date]</Ph></dd></div>
+          <div><dt>Cost</dt><dd><Ph>[Funded places: confirm]</Ph></dd></div>
+        </dl>
+        <a href="/contact" class="btn apply">Register interest <Icon name="arrow-right" size={18} class="arrow" /></a>
+      </div>
+      {masterclass && (
+        <div class="feat">
+          <ProgramCard slug={masterclass.id} title={masterclass.data.title} areaName={masterclass.areaEntry.data.name} areaNumber={masterclass.areaEntry.data.number} areaSlug={masterclass.areaEntry.id} status={masterclass.data.status} format={masterclass.data.format} summary={masterclass.data.summary} linkLabel="View program" />
+        </div>
+      )}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .steps { list-style: none; }
+  .steps .card { display: grid; gap: 14px; align-content: start; }
+  .two-col { display: grid; gap: 40px; }
+  @media (min-width: 960px) { .two-col { grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; } }
+  .who-lead { margin-top: 18px; }
+  .facts { margin: 28px 0 0; display: grid; gap: 14px; }
+  .facts div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+  .apply { margin-top: 28px; }
+  .feat { display: grid; }
+</style>

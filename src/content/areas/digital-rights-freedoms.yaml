@@ -1,0 +1,9 @@
+number: 5
+name: Digital Rights & Freedoms
+icon: eye
+question: How are rights protected from surveillance and platform power?
+summary: Protecting privacy, expression and children’s rights from surveillance and platform power.
+programs:
+  - { name: The Surveillance Inquiry }
+  - { name: Judicial Colloquium on AI and Rights }
+  - { name: Children’s Digital Rights Youth Assembly }

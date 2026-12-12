@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import Ph from './Ph.astro';
+import type { BankAccount } from '../config/site';
+interface Props { account: BankAccount; i?: number }
+const { account, i = 0 } = Astro.props;
+---
+<article class="bank reveal" style={`--i:${i}`} aria-labelledby={`bank-${account.id}`}>
+  <header class="bank-head">
+    <div>
+      <h3 id={`bank-${account.id}`}>{account.title}</h3>
+      <p class="muted">{account.currency}</p>
+    </div>
+    <span class="code">{account.code}</span>
+  </header>
+  <dl>
+    {account.fields.map((f, n) => {
+      const id = `${account.id}-${n}`;
+      return (
+        <div class="row">
+          <div class="row-text">
+            <dt>{f.label}</dt>
+            <dd id={id}>{f.value ?? <Ph>{f.placeholder}</Ph>}</dd>
+          </div>
+          <button type="button" class="copy" data-copy={f.value ? id : undefined} disabled={!f.value} aria-label={`Copy ${f.label.toLowerCase()}`}>
+            <Icon name="copy" size={16} /><span data-copy-label aria-live="polite">Copy</span>
+          </button>
+        </div>
+      );
+    })}
+  </dl>
+</article>
+<style>
+  .bank { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; align-self: start; }
+  .bank-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .bank-head h3 { font-size: 22px; }
+  .bank-head p { margin-top: 6px; font-size: 16px; }
+  .code { flex: none; background: var(--navy); color: var(--amber-bright); font: 700 14px/1 var(--font-body); padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+  :global([data-theme-current="dark"]) .code { background: var(--navy-2); }
+  dl { margin: 0; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .row-text { min-width: 0; }
+  dt { font-size: 14px; color: var(--muted); }
+  dd { margin: 4px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+  .copy {
+    flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer;
+  }
+  .copy:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .copy:disabled { color: var(--muted); cursor: not-allowed; opacity: .75; }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = document.getElementById(btn.dataset.copy!)?.textContent?.trim() ?? '';
+      const label = btn.querySelector('[data-copy-label]')!;
+      try { await navigator.clipboard.writeText(text); label.textContent = 'Copied'; }
+      catch { label.textContent = 'Select to copy'; }
+      setTimeout(() => (label.textContent = 'Copy'), 2000);
+    });
+  });
+</script>

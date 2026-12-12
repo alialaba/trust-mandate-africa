@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import Ph from './Ph.astro';
+interface Props { label: string; title: string; text: string; href: string | null; ink?: boolean; i?: number; class?: string }
+const { label, title, text, href, ink = false, i = 0, class: cls } = Astro.props;
+---
+<article class:list={['card evidence reveal', cls, { 'card--ink on-ink': ink }]} style={`--i:${i}`}>
+  <span class:list={['label', { big: ink }]}>{label}</span>
+  <div>
+    <h3>{title}</h3>
+    <p>{text}</p>
+    {href
+      ? <a href={href} class="source" rel="noopener" target="_blank">Read the source<span class="visually-hidden"> (opens in a new tab)</span> <Icon name="arrow-up-right" size={16} class="arrow" /></a>
+      : <p class="source-ph"><Ph>[Read the source: add link]</Ph></p>}
+  </div>
+</article>
+<style>
+  .evidence { display: grid; grid-template-columns: 56px 1fr; gap: 8px 16px; }
+  .label { font: 700 16px/1.6 var(--font-display); color: var(--muted); }
+  .label.big { font-size: clamp(56px, 6vw, 76px); line-height: 1; color: var(--amber-bright); letter-spacing: -0.03em; align-self: center; }
+  .card--ink { grid-template-columns: auto 1fr; gap: 20px 28px; }
+  h3 { font-size: 21px; }
+  p { margin-top: 10px; color: var(--muted); }
+  .card--ink p { color: var(--lead-on-ink); }
+  .source { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; min-height: 44px; font-weight: 600; text-decoration: underline; }
+  .card--ink .source { color: var(--mint); }
+  .source-ph { margin-top: 14px; font-size: 15px; }
+  @media (max-width: 639.98px) {
+    .evidence, .card--ink { grid-template-columns: 1fr; }
+  }
+</style>

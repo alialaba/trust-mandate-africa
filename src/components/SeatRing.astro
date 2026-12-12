@@ -1,0 +1,24 @@
+---
+/**
+ * The 20-seat roundtable motif. Seats are coloured by area (01 → 05, clockwise from the top).
+ * `animate` pops the seats in sequence (50ms apart); `heart` puts the amber heart in the centre (Donate).
+ */
+interface Props { size?: number; animate?: boolean; heart?: boolean; onInk?: boolean; class?: string; seatR?: number; ringR?: number }
+const { size = 96, animate = false, heart = false, onInk = false, class: cls, seatR = 5.2, ringR = 38 } = Astro.props;
+const light = ['#0A6B59', '#3B5BDB', '#C2410C', '#7C3AED', '#B7790A'];
+const ink = ['#3FC8A8', '#6E8BF5', '#F08A3E', '#A98AEB', '#E3AE36'];
+const palette = onInk ? ink : light;
+const seats = Array.from({ length: 20 }, (_, i) => {
+  const a = (i / 20) * Math.PI * 2 - Math.PI / 2 + Math.PI / 20;
+  return { x: 50 + ringR * Math.cos(a), y: 50 + ringR * Math.sin(a), c: palette[Math.floor(i / 4)], i };
+});
+---
+<svg class:list={['seat-ring', cls, { 'seat-anim': animate }]} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <circle cx="50" cy="50" r={ringR} fill="none" stroke={onInk ? '#2A3B58' : 'var(--line)'} stroke-width="1" />
+  {!heart && <circle cx="50" cy="50" r={ringR - 11} fill={onInk ? '#16243B' : 'var(--bg)'} stroke={onInk ? '#2A3B58' : 'var(--line)'} stroke-width=".8" />}
+  {seats.map((s) => <circle class="seat" style={`--s:${s.i}`} cx={s.x.toFixed(2)} cy={s.y.toFixed(2)} r={seatR} fill={s.c} />)}
+  {heart && (
+    <g transform="translate(36 36) scale(1.17)"><path class="seat" style="--s:20" fill="#E3AE36"
+      d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></g>
+  )}
+</svg>

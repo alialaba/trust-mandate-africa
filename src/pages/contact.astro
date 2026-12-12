@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site } from '../config/site';
+---
+<Base title="Contact" description="Get in touch with Trust Mandate Africa.">
+  <PageHero title="Contact" lead="Questions about a program, partnering, fellowships, volunteering or a gift: write to us and we will reply." crumbs={[{ label: 'Contact' }]} />
+  <section class="section section--surface" aria-label="Contact details and form">
+    <div class="container two-col">
+      <aside class="details">
+        <div class="card reveal">
+          <h2 class="d-title">Write to us</h2>
+          <ul>
+            <li><Icon name="mail" /><span>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Ph>[hello@domain]</Ph>}</span></li>
+            <li><Icon name="heart" /><span>Gifts and receipts: {site.donationsEmail ? <a href={`mailto:${site.donationsEmail}`}>{site.donationsEmail}</a> : <Ph>[donations@domain]</Ph>}</span></li>
+            <li><Icon name="map-pin" /><span>{site.address ?? <Ph>[Address]</Ph>}</span></li>
+          </ul>
+        </div>
+        <div class="card card--ink on-ink fraud reveal" style="--i:1">
+          <Icon name="shield-alert" size={24} />
+          <p>We will never ask you by email, message or phone to send money to a different account. If anything looks different, contact us first.</p>
+        </div>
+      </aside>
+      <EnquiryForm kind="contact" id="contact" title="Send a message" topics={['A program or event', 'Partnering or speaking', 'Fellowships', 'Volunteering', 'A gift or receipt', 'Press', 'Something else']} />
+    </div>
+  </section>
+</Base>
+<style>
+  .two-col { display: grid; gap: 32px; }
+  @media (min-width: 960px) { .two-col { grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; } }
+  .details { display: grid; gap: 16px; }
+  .d-title { font-size: 24px; margin-bottom: 18px; }
+  .details ul { list-style: none; display: grid; gap: 16px; }
+  .details li { display: flex; gap: 12px; align-items: start; }
+  .details li :global(svg) { flex: none; color: var(--accent); margin-top: 3px; }
+  .fraud { display: flex; gap: 14px; color: var(--lead-on-ink); }
+  .fraud :global(svg) { flex: none; color: var(--amber-bright); }
+</style>

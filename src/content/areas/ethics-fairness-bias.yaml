@@ -1,0 +1,9 @@
+number: 1
+name: Ethics, Fairness & Bias
+icon: scale
+question: Who is accountable, and what counts as fair?
+summary: Roundtables, debates and audits that test competing ideas of fairness on real cases.
+programs:
+  - { name: "Whose Fairness?", slug: whose-fairness }
+  - { name: The Explainability Debate }
+  - { name: Bias Audit Live }

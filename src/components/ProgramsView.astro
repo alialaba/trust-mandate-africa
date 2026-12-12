@@ -1,0 +1,161 @@
+---
+/**
+ * The Programs page. Rendered at /programs and, pre-filtered, at /programs/area/[area]
+ * so the filter chips work as plain links without JavaScript. With JS, chips become
+ * toggle buttons (aria-pressed) that filter in place and update the URL.
+ */
+import Base from '../layouts/Base.astro';
+import Heading from './Heading.astro';
+import ProgramCard from './ProgramCard.astro';
+import EmptyState from './EmptyState.astro';
+import { getAreas, getPrograms } from '../lib';
+interface Props { activeArea?: string }
+const { activeArea } = Astro.props;
+const areas = await getAreas();
+const programs = await getPrograms();
+const featured = programs.filter((p) => p.data.featured);
+const shown = activeArea ? featured.filter((p) => p.areaEntry.id === activeArea) : featured;
+const activeName = areas.find((a) => a.id === activeArea)?.data.name;
+
+const phases = [
+  { n: 1, name: 'Foundation', text: 'Leadership summits, policy roundtables, ministerial dialogues, public hearings, technical labs and a citizens’ assembly. These build credibility and produce the first statements, standards and model clauses.', cls: 'ph-1' },
+  { n: 2, name: 'High-profile', text: 'Closed retreats, leaders’ dinners, galas, town halls, mock hearings, challenge prizes, fellowships and lectures. These widen reach and public accountability.', cls: 'ph-2' },
+  { n: 3, name: 'Global virtual series', text: 'Online summits, firesides, debates, masterclasses and watch-party hubs that bring leaders from technology, AI and policy together across time zones.', cls: 'ph-3' },
+];
+const title = activeName ? `${activeName} programs` : 'Programs';
+const description = activeName
+  ? `Trust Mandate Africa programs in ${activeName}.`
+  : 'Trust Mandate Africa runs 96 programs in three phases. Each has a named audience, a defined method and a published result. Browse by area of work.';
+---
+<Base title={title} description={description} ogImage="/og/programs.png">
+  <section class="section section--bg page-top" aria-labelledby="page-title">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="crumbs"><a href="/">Home</a> / <span aria-current="page">Programs</span></nav>
+      <div class="intro">
+        <div>
+          <Heading as="h1" id="page-title" hero lines={['Programs']} />
+          <p class="lead intro-lead">Trust Mandate Africa runs 96 programs in three phases. Each has a named audience, a defined method and a published result. Browse by area of work.</p>
+        </div>
+        <div class="card total reveal">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="6" />
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--a1)" stroke-width="6" pathLength="100" stroke-dasharray="31 69" stroke-dashoffset="25" />
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--a2)" stroke-width="6" pathLength="100" stroke-dasharray="31 69" stroke-dashoffset="-8.3" />
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--amber-bright)" stroke-width="6" pathLength="100" stroke-dasharray="31 69" stroke-dashoffset="-41.6" />
+          </svg>
+          <p><span class="total-n">96</span><span class="muted">programs across 3 phases</span></p>
+        </div>
+      </div>
+      <ol class="grid grid-3 phases">
+        {phases.map((p, i) => (
+          <li class:list={['card phase reveal', p.cls, { 'card--ink': p.n === 3 }]} style={`--i:${i}`}>
+            <p class="phase-head"><span class="phase-n">{p.n}</span><span class="phase-name">{p.name}</span></p>
+            <p class="phase-text">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="areas" class="section section--surface" aria-labelledby="areas-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <Heading id="areas-title" lines={['Six areas of work']} />
+          <p class="lead">Each colour stays with its area everywhere on the site: cards, chips, filters and icons.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        {areas.map((a, i) => {
+          const ink = a.data.number === 6;
+          return (
+            <article id={a.id} class:list={['card area-detail reveal', { 'card--ink': ink }]} data-area={a.data.number} style={`--i:${i % 3}`}>
+              <div class="ad-head">
+                <span class:list={['ad-num', { 'ad-num--ink': ink }]} aria-hidden="true">{String(a.data.number).padStart(2, '0')}</span>
+                <h3>{a.data.name}</h3>
+              </div>
+              <p class="ad-summary">{a.data.summary}</p>
+              <ul class="ad-tags" aria-label={`${a.data.name} programs`}>
+                {a.data.programs.map((p) => (
+                  <li>{p.slug ? <a class="tag" href={`/programs/${p.slug}`}>{p.name}</a> : <span class="tag">{p.name}</span>}</li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section id="library" class="section section--bg" aria-labelledby="library-title">
+    <div class="container">
+      <div class="section-head lib-head">
+        <div>
+          <Heading id="library-title" lines={['Featured programs']} />
+          <p class="lead">Library filters (area, format, delivery, audience, phase) grow as programs are scheduled.</p>
+        </div>
+        <p class="muted count" aria-live="polite" data-count>{shown.length} of {featured.length} shown</p>
+      </div>
+      <nav aria-label="Filter by area of work">
+        <ul class="chips" data-filter-chips data-base="/programs" data-path="/programs/area/" data-anchor="#library">
+          <li><a class="chip" href="/programs#library" data-filter="" aria-current={!activeArea ? 'page' : undefined}>All areas</a></li>
+          {areas.map((a) => (
+            <li><a class="chip" href={`/programs/area/${a.id}#library`} data-filter={a.id} data-area={a.data.number} aria-current={activeArea === a.id ? 'page' : undefined}><span class:list={['dot', { 'dot--ring': a.data.number === 6 }]}></span>{a.data.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="grid grid-4 library" data-filter-list>
+        {featured.map((p, i) => (
+          <div class="lib-item" data-key={p.areaEntry.id} hidden={!shown.includes(p) || undefined}>
+            <ProgramCard slug={p.id} title={p.data.title} areaName={p.areaEntry.data.name} areaNumber={p.areaEntry.data.number} areaSlug={p.areaEntry.id} status={p.data.status} format={p.data.format} summary={p.data.summary} showDate={false} linkLabel="View program" metaIcon="clock" i={i} />
+          </div>
+        ))}
+      </div>
+      <div data-empty hidden={shown.length > 0 || undefined}>
+        <EmptyState title="No programs in this area yet" text="Programs in this area are being designed. Join the list to hear when they are scheduled.">
+          <a href="/programs#library" class="btn btn--secondary btn--sm">Show all areas</a>
+        </EmptyState>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-top { padding-top: clamp(40px, 6vw, 80px); }
+  .crumbs { font-size: 16px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--accent); text-decoration: none; display: inline-block; padding-block: 10px; }
+  .crumbs a:hover { text-decoration: underline; }
+  .intro { display: grid; gap: 28px; align-items: end; }
+  @media (min-width: 860px) { .intro { grid-template-columns: 1fr auto; } }
+  .intro-lead { margin-top: 22px; max-width: 34em; }
+  .total { display: flex; align-items: center; gap: 18px; padding: 22px 28px; min-width: 300px; }
+  .total p { display: grid; }
+  .total-n { font: 700 34px/1 var(--font-display); }
+  .phases { list-style: none; margin-top: 40px; }
+  .phase-head { display: flex; align-items: center; gap: 14px; }
+  .phase-n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 18px/1 var(--font-display); }
+  .phase-name { font: 700 13px/1.3 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+  .ph-1 .phase-n { background: #0A6B59; color: #fff; } .ph-1 .phase-name { color: var(--a1-text); }
+  .ph-2 .phase-n { background: #3B5BDB; color: #fff; } .ph-2 .phase-name { color: var(--a2-text); }
+  .ph-3 .phase-n { background: var(--amber-bright); color: var(--navy); } .ph-3 .phase-name { color: var(--amber-bright); }
+  .phase-text { margin-top: 22px; color: var(--muted); }
+  .card--ink .phase-text { color: var(--lead-on-ink); }
+
+  .area-detail { display: flex; flex-direction: column; gap: 18px; scroll-margin-top: calc(var(--header-h) + 24px); }
+  .ad-head { display: flex; align-items: center; gap: 14px; }
+  .ad-num { width: 52px; height: 52px; border-radius: 12px; flex: none; display: grid; place-items: center; background: var(--tint); color: var(--tone-text); font: 700 18px/1 var(--font-display); }
+  .ad-num--ink { background: transparent; border: 2px solid var(--amber-bright); }
+  .ad-head h3 { font-size: clamp(20px, 1.7vw, 22px); text-wrap: pretty; }
+  .ad-summary { font-weight: 600; }
+  .card--ink .ad-summary, .card--ink h3 { color: #fff; }
+  .ad-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .card--ink .tag { background: var(--navy-2); color: #fff; }
+
+  .lib-head { align-items: end; }
+  .count { font-size: 16px; }
+  .library { margin-top: 28px; }
+  .lib-item { display: grid; }
+  [data-empty] { margin-top: 28px; }
+</style>
+
+<script>import '../scripts/filter';</script>

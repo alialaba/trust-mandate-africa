@@ -1,0 +1,12 @@
+---
+/**
+ * Heading with line-mask reveal. Pass `lines` to control the reveal groups (each group may still wrap).
+ * hero = plays on load (H1); otherwise reveals on scroll (H2). Text stays real, contiguous text for AT.
+ */
+interface Props { as?: 'h1' | 'h2' | 'h3'; lines: (string | { text: string; highlight?: boolean })[]; hero?: boolean; class?: string; id?: string }
+const { as: Tag = 'h2', lines, hero = false, class: cls, id } = Astro.props;
+const norm = lines.map((l) => (typeof l === 'string' ? { text: l, highlight: false } : l));
+---
+<Tag id={id} class:list={[cls, hero ? 'h-hero' : 'h-reveal']}>{norm.map((l, i) => (
+  <><span class="mask-line" style={`--l:${i}`}><span class:list={{ hl: l.highlight }}>{l.text}</span></span>{i < norm.length - 1 ? ' ' : ''}</>
+))}</Tag>

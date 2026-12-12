@@ -1,0 +1,27 @@
+---
+/** Roundtable mark + wordmark. Colours come from CSS custom properties so it adapts to its surface. */
+interface Props { variant?: 'default' | 'footer'; size?: number; markOnly?: boolean }
+const { variant = 'default', size = 30, markOnly = false } = Astro.props;
+---
+<span class:list={['logo', `logo--${variant}`]}>
+  <svg class="logo-mark" width={size} height={size} viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+    <circle cx="15" cy="15" r="13" fill="none" stroke="var(--logo-ring)" stroke-width="2" />
+    <circle cx="15" cy="7" r="2.4" fill="var(--logo-ring)" />
+    <circle cx="23" cy="15" r="2.4" fill="var(--logo-ring)" />
+    <circle cx="15" cy="23" r="2.4" fill="var(--logo-ring)" />
+    <circle cx="7" cy="15" r="2.4" fill="var(--logo-ring)" />
+    <circle cx="15" cy="15" r="3" fill="var(--amber-bright)" />
+  </svg>
+  {!markOnly && <span class="logo-word">Trust Mandate <span class="logo-africa">Africa</span></span>}
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 12px; --logo-ring: var(--accent); }
+  .logo-word { font: 700 21px/1 var(--font-display); letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; }
+  .logo-africa { color: var(--accent); }
+  .logo--footer { --logo-ring: var(--mint); }
+  .logo--footer .logo-word { color: #fff; }
+  .logo--footer .logo-africa { color: var(--amber-bright); }
+  @media (max-width: 959.98px) { .logo-word { font-size: 19px; } }
+  @media (max-width: 440px) { .logo-word { font-size: 16px; } .logo { gap: 8px; } .logo-mark { width: 24px; height: 24px; } }
+  @media (max-width: 340px) { .logo-word { font-size: 14.5px; } }
+</style>

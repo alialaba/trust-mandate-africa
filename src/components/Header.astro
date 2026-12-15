@@ -71,7 +71,17 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   .theme-btn :global(.i-sun) { display: none; }
   :global([data-theme-current="dark"]) .theme-btn :global(.i-sun) { display: block; }
 
-  @media (max-width: 1080px) { .nav-link { padding: 0 10px; font-size: 15px; } }
+  .nav-link { white-space: nowrap; }
+  /* 960–1099px: the full nav only just fits, so tighten it */
+  @media (min-width: 960px) and (max-width: 1099.98px) {
+    .header-inner { gap: 12px; }
+    .nav-list { gap: 2px; }
+    .nav-link { padding: 0 7px; font-size: 15px; }
+    .header-actions { gap: 8px; }
+    .donate-pill { padding: 0 14px; }
+    .donate-heart { display: none; }
+    .icon-btn { width: 44px; height: 44px; }
+  }
 
   @media (max-width: 959.98px) {
     .site-header { --header-h: 64px; height: 64px; }

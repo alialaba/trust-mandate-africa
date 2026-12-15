@@ -2,6 +2,12 @@
 Options -MultiViews -Indexes
 ErrorDocument 404 /404.html
 
+# /programs and /events are both a page (programs.html) and a folder (programs/…):
+# stop Apache adding a slash to folder URLs so the page is served.
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
@@ -15,12 +21,12 @@ ErrorDocument 404 /404.html
   RewriteRule ^ /%1 [R=301,L,NE]
   RewriteRule ^index$ / [R=301,L]
 
-  # Drop trailing slashes (except the home page and real folders)
-  RewriteCond %{REQUEST_FILENAME} !-d
+  # Drop trailing slashes (except the home page and folders that have no page of their own)
+  RewriteCond %{REQUEST_FILENAME} !-d [OR]
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
-  # Serve /about from about.html
-  RewriteCond %{REQUEST_FILENAME} !-f
+  # Serve /about from about.html (also /programs → programs.html, even though programs/ exists)
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+)$ $1.html [L]
 </IfModule>
